@@ -6,7 +6,7 @@ import { FiCopy, FiMenu, FiSearch, FiShare } from "react-icons/fi";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-const ApiUrl = process.env.RENDER_API_URL;
+const ApiUrl = process.env.NEXT_PUBLIC_API_URL;
 
 const Home = () => {
   const [query, setQuery] = useState<string>("");
@@ -32,9 +32,11 @@ const Home = () => {
           query: query,
         }),
       });
+
+      if(!res.ok) throw Error(`Error`)
       
       const data = await res.json();
-      if(!data) throw Error("Couldn't fetch")
+        
       setResult(data);
       // setQuery("");
       setLoading(false);
