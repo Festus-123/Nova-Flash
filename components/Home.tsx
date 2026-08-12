@@ -6,11 +6,14 @@ import { FiCopy, FiMenu, FiSearch, FiShare } from "react-icons/fi";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+const ApiUrl = import.meta?.env.RESEND_API_URL || "http://localhost:8000";
+
 const Home = () => {
   const [query, setQuery] = useState<string>("");
   const [result, setResult] = useState<{ response: string } | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [question, setQuestion] = useState<string>("")
+  
 
   const handleResearch = async (e:  React.ChangeEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -20,7 +23,7 @@ const Home = () => {
     setQuery("")
     try {
       
-      const res = await fetch("http://localhost:8000/research", {
+      const res = await fetch(`${ApiUrl}/research`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
