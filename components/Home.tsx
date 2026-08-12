@@ -52,7 +52,7 @@ const Home = () => {
       <div className="max-w-4xl mx-auto w-full px-6 py-10">
         {result ? (
           <div className="flex flex-col gap-4">
-            <div className="place-self-end bg-gray-100 p-4 rounded-full w-full max-w-xl">{question}</div>
+            <div className="place-self-end bg-gray-100 p-4 rounded-full max-w-xl">{question}</div>
           <article className="prose prose-neutral max-w-none">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
@@ -173,7 +173,7 @@ const Home = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="research anything"
-            className="p-4 rounded-full w-full text-black font-mono border-none outline-none "
+            className="p-4 rounded-full w-full min-h-20 max-h-45 overflow-y-auto  text-black font-mono border-none outline-none "
           />
           <button
             type="submit"
