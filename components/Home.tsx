@@ -6,7 +6,7 @@ import { FiCopy, FiMenu, FiSearch, FiShare } from "react-icons/fi";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-const ApiUrl = process.env.RESEND_API_URL || process.env.PUBLIC_URL;
+const ApiUrl = process.env.RENDER_API_URL || process.env.PUBLIC_URL;
 
 const Home = () => {
   const [query, setQuery] = useState<string>("");
