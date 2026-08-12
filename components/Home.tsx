@@ -12,7 +12,7 @@ const Home = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [question, setQuestion] = useState<string>("")
 
-  const handleResearch = async (e) => {
+  const handleResearch = async (e:  React.ChangeEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setLoading(true);
