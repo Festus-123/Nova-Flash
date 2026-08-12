@@ -6,7 +6,7 @@ import { FiCopy, FiMenu, FiSearch, FiShare } from "react-icons/fi";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-const ApiUrl = process.env.RENDER_API_URL || process.env.PUBLIC_URL;
+const ApiUrl = process.env.RENDER_API_URL;
 
 const Home = () => {
   const [query, setQuery] = useState<string>("");
@@ -50,7 +50,7 @@ const Home = () => {
       <div className="max-w-4xl mx-auto w-full px-6 py-10">
         {result ? (
           <div className="flex flex-col gap-4">
-            <div className="place-self-end bg-gray-100 p-4 rounded-full max-w-xl">{question}</div>
+            <div className="place-self-end bg-gray-100 p-4 rounded-full w-full max-w-xl">{question}</div>
           <article className="prose prose-neutral max-w-none">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
